@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QRShield</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top: name + language buttons -->
+  <header>
+    <div>
+      <h1>🛡️ QRShield</h1>
+      <p id="tagline"></p>
+    </div>
+    <div id="languages">
+      <button id="lang-en" class="chosen">EN</button>
+      <button id="lang-si">සිං</button>
+      <button id="lang-ta">தமிழ்</button>
+    </div>
+  </header>
+
+  <!-- Card with three tabs: Scan, Upload, Paste -->
+  <div class="card">
+    <div id="tabs">
+      <button id="tabScan" class="chosen"></button>
+      <button id="tabUpload"></button>
+      <button id="tabPaste"></button>
+    </div>
+
+    <!-- Tab 1: camera -->
+    <div id="paneScan">
+      <video id="video" playsinline muted hidden></video>
+      <button id="cameraButton" class="big"></button>
+      <p id="hintCamera" class="hint"></p>
+    </div>
+
+    <!-- Tab 2: upload a picture -->
+    <div id="paneUpload" hidden>
+      <input type="file" id="fileInput" accept="image/*">
+      <p id="hintUpload" class="hint"></p>
+    </div>
+
+    <!-- Tab 3: type or paste a link -->
+    <div id="panePaste" hidden>
+      <input type="text" id="linkInput" placeholder="https://...">
+      <button id="checkButton" class="big"></button>
+      <p id="hintPaste" class="hint"></p>
+      <div id="examples"></div>
+    </div>
+
+    <p id="privacy" class="hint"></p>
+  </div>
+
+  <!-- Message for errors, or when the QR code is not a link -->
+  <p id="notice" class="card" hidden></p>
+
+  <!-- Result -->
+  <div id="result" class="card" hidden>
+    <h2 id="levelName"></h2>
+    <p id="headline"></p>
+    <p id="destinationLabel" class="hint"></p>
+    <p id="destination"></p>
+    <h3 id="whyTitle"></h3>
+    <ul id="reasonList"></ul>
+    <h3 id="adviceTitle"></h3>
+    <p id="adviceText"></p>
+    <div class="actions">
+      <button id="backButton" class="big"></button>
+      <button id="openButton"></button>
+    </div>
+  </div>
+
+
+  <canvas id="canvas" hidden></canvas>
+
+  <!-- jsQR reads a QR code from an image and gives us the text inside it -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

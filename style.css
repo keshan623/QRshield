@@ -1,0 +1,167 @@
+/* ---------- Colours (change them here, in one place) ---------- */
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #14213d;
+  --muted: #5b6578;
+  --line: #dde3ee;
+  --blue: #1d4ed8;
+  --on-blue: #ffffff;
+
+  --green-bg: #e7f6ec;  --green: #146c2e;
+  --yellow-bg: #fff4d6; --yellow: #8a5a00;
+  --red-bg: #fde8e8;    --red: #b42318;
+}
+
+/* dark mode: the phone's dark theme uses these colours instead */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1424;
+    --card: #172036;
+    --text: #eef2fb;
+    --muted: #9aa6bd;
+    --line: #2a3550;
+    --blue: #6c93ff;
+    --on-blue: #0b1226;
+
+    --green-bg: #12301d;  --green: #74d58f;
+    --yellow-bg: #3a2d0a; --yellow: #f2c35b;
+    --red-bg: #3d1717;    --red: #ff8f86;
+  }
+}
+
+/* ---------- Basic page ---------- */
+body {
+  font-family: system-ui, "Segoe UI", "Noto Sans Sinhala", "Iskoola Pota", "Noto Sans Tamil", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1 { margin: 0; font-size: 26px; }
+#tagline { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* ---------- Top bar ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0 16px 0;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  font-size: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* the chosen tab / language, and the main buttons, are blue */
+button.chosen,
+button.big {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--on-blue);
+}
+
+button.big {
+  width: 100%;
+  font-size: 18px;
+  padding: 14px;
+}
+
+/* language buttons sit together like one bar */
+#languages { display: flex; flex-shrink: 0; margin-left: 10px; }
+#languages button { padding: 8px 12px; font-size: 15px; border-radius: 0; margin-left: -1px; }
+#languages button:first-child { border-radius: 10px 0 0 10px; margin-left: 0; }
+#languages button:last-child  { border-radius: 0 10px 10px 0; }
+
+/* the three tabs share the width equally */
+#tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+#tabs button { flex: 1; padding: 12px 6px; }
+
+/* ---------- Inputs ---------- */
+input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  font-size: 17px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+input[type="file"] { width: 100%; font-size: 16px; margin-bottom: 6px; }
+
+video {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: black;
+}
+
+.hint { color: var(--muted); font-size: 15px; margin: 8px 0 0 0; }
+
+/* example links the user can tap */
+#examples { margin-top: 10px; }
+#examples button {
+  font-size: 14px;
+  padding: 6px 10px;
+  margin: 0 6px 6px 0;
+  border-radius: 20px;
+  background: var(--bg);
+}
+
+/* ---------- Result ---------- */
+#levelName {
+  margin: 0 0 12px 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-size: 22px;
+}
+
+#destination {
+  word-break: break-all;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  font-family: Consolas, monospace;
+  font-size: 15px;
+  margin: 6px 0 14px 0;
+}
+
+#result h3 { font-size: 18px; margin: 16px 0 6px 0; }
+#result ul { margin: 0; padding-left: 22px; }
+#result li { margin-bottom: 6px; }
+
+/* buttons under the result, one under the other */
+.actions { display: grid; gap: 10px; margin-top: 16px; }
+
+/* colours for the three risk levels */
+.low  #levelName { background: var(--green-bg);  color: var(--green); }
+.mid  #levelName { background: var(--yellow-bg); color: var(--yellow); }
+.high #levelName { background: var(--red-bg);    color: var(--red); }
