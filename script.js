@@ -438,15 +438,8 @@ document.getElementById("fileInput").onchange = function (event) {
 
   let picture = new Image();
   picture.onload = function () {
-    // draw the picture on a hidden canvas so jsQR can read the pixels
-    let canvas = document.getElementById("canvas");
-    let ctx = canvas.getContext("2d");
-    canvas.width = picture.width;
-    canvas.height = picture.height;
-    ctx.drawImage(picture, 0, 0);
-
-    let pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    let code = jsQR(pixels.data, canvas.width, canvas.height);
+    let code = readPicture(picture);
+    URL.revokeObjectURL(picture.src);
 
     if (code) {
       showResult(checkLink(code.data));
@@ -454,8 +447,34 @@ document.getElementById("fileInput").onchange = function (event) {
       showNotice(messages[language].noQR);
     }
   };
+  picture.onerror = function () {
+    showNotice(messages[language].noQR);
+  };
   picture.src = URL.createObjectURL(file);
+  event.target.value = "";   // so the same photo can be chosen again
 };
+
+// Phone photos are very big, so we shrink them before reading.
+// We try a few sizes because one size can work when another fails.
+function readPicture(picture) {
+  let canvas = document.getElementById("canvas");
+  let ctx = canvas.getContext("2d");
+  let sizes = [1000, 1600, 600];
+
+  for (let i = 0; i < sizes.length; i++) {
+    let scale = Math.min(1, sizes[i] / Math.max(picture.width, picture.height));
+    canvas.width = Math.round(picture.width * scale);
+    canvas.height = Math.round(picture.height * scale);
+    ctx.drawImage(picture, 0, 0, canvas.width, canvas.height);
+
+    let pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    let code = jsQR(pixels.data, canvas.width, canvas.height);
+    if (code) {
+      return code;
+    }
+  }
+  return null;
+}
 
 // Way 3: camera
 let cameraStream = null;
